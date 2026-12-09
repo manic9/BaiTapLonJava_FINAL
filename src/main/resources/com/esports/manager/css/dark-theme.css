@@ -439,6 +439,72 @@
     -fx-text-fill: #ffffff;
 }
 
+/* ==================== COLOR PICKER ==================== */
+.color-picker {
+    -fx-background-color: #0E131D;
+    -fx-border-color: #1E293B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 7 10;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #F8FAFC;
+}
+
+.color-picker .color-picker-label {
+    -fx-text-fill: #F8FAFC;
+}
+
+.color-picker .arrow {
+    -fx-background-color: #94A3B8;
+}
+
+.color-palette {
+    -fx-background-color: #121722;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.color-palette .hyperlink {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #A78BFA;
+    -fx-border-color: transparent;
+}
+
+.color-palette .hyperlink:hover {
+    -fx-text-fill: #C4B5FD;
+}
+
+.custom-color-dialog {
+    -fx-background-color: #121722;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.custom-color-dialog .label {
+    -fx-text-fill: #F8FAFC;
+}
+
+.custom-color-dialog .text-field {
+    -fx-background-color: #0E131D;
+    -fx-text-fill: #F8FAFC;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #334155;
+}
+
+.custom-color-dialog .button {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+}
+
 /* ==================== REFINED CONTROLS ==================== */
 .root {
     -fx-accent: -accent-primary;

@@ -3,12 +3,17 @@ package com.esports.manager.service;
 import com.esports.manager.model.Player;
 import com.esports.manager.model.Team;
 import com.esports.manager.repository.Repository;
+import com.esports.manager.util.I18n;
 import javafx.collections.ObservableList;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 public class TeamService {
+    private static final Pattern CONTACT_EMAIL_PATTERN =
+            Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+
     private final Repository<Team> teamRepo;
     private final Repository<Player> playerRepo;
     private final ActivityService activityService;
@@ -46,9 +51,19 @@ public class TeamService {
     }
 
     public Team save(Team team, boolean isNew) {
+        if (!isValidContactEmail(team.getContactEmail())) {
+            String key = team.getContactEmail() == null || team.getContactEmail().isBlank()
+                    ? "team.dialog.email_required"
+                    : "team.dialog.email_invalid";
+            throw new IllegalArgumentException(I18n.get(key));
+        }
         teamRepo.save(team);
         activityService.log("TEAM", (isNew ? "Thêm đội tuyển: " : "Cập nhật đội tuyển: ") + team.getName());
         return team;
+    }
+
+    public static boolean isValidContactEmail(String email) {
+        return email != null && CONTACT_EMAIL_PATTERN.matcher(email.trim()).matches();
     }
 
     public boolean delete(String id) {

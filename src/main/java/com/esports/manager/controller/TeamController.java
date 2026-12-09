@@ -2,8 +2,10 @@ package com.esports.manager.controller;
 
 import com.esports.manager.config.AppContext;
 import com.esports.manager.model.Team;
+import com.esports.manager.service.TeamService;
 import com.esports.manager.util.DialogHelper;
 import com.esports.manager.util.ContextMenuStyler;
+import com.esports.manager.util.ColorPickerStyler;
 import com.esports.manager.util.I18n;
 import com.esports.manager.util.ToastManager;
 import com.esports.manager.util.ViewNavigator;
@@ -18,8 +20,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.paint.Color;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class TeamController {
 
@@ -278,6 +282,17 @@ public class TeamController {
         TextField txtEmail = new TextField(isEdit ? existing.getContactEmail() : "");
         txtEmail.setPromptText("manager@team.gg");
 
+        Label lblFormError = new Label();
+        lblFormError.setWrapText(true);
+        lblFormError.setVisible(false);
+        lblFormError.setManaged(false);
+        lblFormError.setStyle("-fx-text-fill: #F87171; -fx-font-size: 12px;");
+        txtEmail.textProperty().addListener((obs, oldValue, newValue) -> {
+            lblFormError.setText("");
+            lblFormError.setVisible(false);
+            lblFormError.setManaged(false);
+        });
+
         Color initialColor = Color.web("#7C5CFC");
         if (isEdit && existing.getAccentColor() != null) {
             try {
@@ -285,7 +300,21 @@ public class TeamController {
             } catch (Exception ignored) {}
         }
         ColorPicker colorPicker = new ColorPicker(initialColor);
+        ColorPickerStyler.apply(colorPicker);
         colorPicker.setMaxWidth(Double.MAX_VALUE);
+        Button btnRandomColor = new Button(I18n.get("team.dialog.random_color"));
+        btnRandomColor.getStyleClass().add("btn-secondary");
+        btnRandomColor.setOnAction(event -> {
+            ThreadLocalRandom random = ThreadLocalRandom.current();
+            colorPicker.setValue(Color.hsb(
+                    random.nextDouble(360),
+                    random.nextDouble(0.65, 0.91),
+                    random.nextDouble(0.72, 0.96)
+            ));
+        });
+        HBox colorPickerRow = new HBox(8, colorPicker, btnRandomColor);
+        colorPickerRow.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(colorPicker, Priority.ALWAYS);
 
         grid.add(new Label(I18n.get("team.dialog.lbl_name")), 0, 0);
         grid.add(txtName, 1, 0);
@@ -300,7 +329,8 @@ public class TeamController {
         grid.add(new Label(I18n.get("team.dialog.lbl_email")), 0, 5);
         grid.add(txtEmail, 1, 5);
         grid.add(new Label(I18n.get("team.dialog.lbl_color")), 0, 6);
-        grid.add(colorPicker, 1, 6);
+        grid.add(colorPickerRow, 1, 6);
+        grid.add(lblFormError, 0, 7, 2, 1);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -308,12 +338,27 @@ public class TeamController {
         saveBtn.getStyleClass().add("btn-primary");
         saveBtn.addEventFilter(ActionEvent.ACTION, ev -> {
             if (txtName.getText().trim().isEmpty() || txtTag.getText().trim().isEmpty()) {
-                ToastManager.showError(I18n.get("team.dialog.validation_error"));
+                lblFormError.setText(I18n.get("team.dialog.validation_error"));
+                lblFormError.setManaged(true);
+                lblFormError.setVisible(true);
                 ev.consume();
                 return;
             }
             if (txtTag.getText().trim().length() > 6) {
-                ToastManager.showError(I18n.get("team.dialog.tag_error"));
+                lblFormError.setText(I18n.get("team.dialog.tag_error"));
+                lblFormError.setManaged(true);
+                lblFormError.setVisible(true);
+                ev.consume();
+                return;
+            }
+            String contactEmail = txtEmail.getText() == null ? "" : txtEmail.getText().trim();
+            if (!TeamService.isValidContactEmail(contactEmail)) {
+                String messageKey = contactEmail.isEmpty()
+                        ? "team.dialog.email_required"
+                        : "team.dialog.email_invalid";
+                lblFormError.setText(I18n.get(messageKey));
+                lblFormError.setManaged(true);
+                lblFormError.setVisible(true);
                 ev.consume();
             }
         });

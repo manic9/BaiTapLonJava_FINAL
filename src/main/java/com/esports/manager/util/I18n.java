@@ -1065,14 +1065,23 @@ public final class I18n {
         vi.put("team.dialog.lbl_coach", "Huấn luyện viên");
         en.put("team.dialog.lbl_coach", "Head Coach");
 
-        vi.put("team.dialog.lbl_email", "Email liên hệ");
-        en.put("team.dialog.lbl_email", "Contact Email");
+        vi.put("team.dialog.lbl_email", "Email liên hệ *");
+        en.put("team.dialog.lbl_email", "Contact Email *");
+
+        vi.put("team.dialog.email_required", "Vui lòng nhập email liên hệ.");
+        en.put("team.dialog.email_required", "Enter a contact email.");
+
+        vi.put("team.dialog.email_invalid", "Email chưa đúng định dạng (ví dụ: manager@team.gg).");
+        en.put("team.dialog.email_invalid", "Enter a valid email address (e.g. manager@team.gg).");
 
         vi.put("team.dialog.lbl_founded", "Năm thành lập");
         en.put("team.dialog.lbl_founded", "Founded Year");
 
         vi.put("team.dialog.lbl_color", "Màu nhận diện");
         en.put("team.dialog.lbl_color", "Brand Color");
+
+        vi.put("team.dialog.random_color", "Màu ngẫu nhiên");
+        en.put("team.dialog.random_color", "Random color");
 
         vi.put("team.dialog.validation_error", "Vui lòng nhập đầy đủ Tên đội tuyển và Tag!");
         en.put("team.dialog.validation_error", "Please fill in Team Name and Tag!");
