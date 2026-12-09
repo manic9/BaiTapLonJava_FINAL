@@ -138,6 +138,7 @@ public final class AppContext {
         tournamentService = new TournamentService(tournamentRepo, prizeRepo, activityService);
         teamService = new TeamService(teamRepo, playerRepo, activityService);
         playerService = new PlayerService(playerRepo, activityService);
+        playerService.normalizeCaptains();
         registrationService = new RegistrationService(registrationRepo, tournamentRepo, teamService, activityService);
         bracketService = new BracketService(matchRepo, registrationService, settings, activityService);
         standingsService = new StandingsService(standingRepo, matchRepo, registrationRepo);

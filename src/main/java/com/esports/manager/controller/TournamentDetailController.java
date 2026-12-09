@@ -10,6 +10,7 @@ import com.esports.manager.model.enums.MatchStatus;
 import com.esports.manager.model.enums.RegistrationStatus;
 import com.esports.manager.util.I18n;
 import com.esports.manager.util.DialogHelper;
+import com.esports.manager.util.ContextMenuStyler;
 import com.esports.manager.util.ToastManager;
 import com.esports.manager.util.ViewNavigator;
 import javafx.beans.property.SimpleObjectProperty;
@@ -195,6 +196,7 @@ public class TournamentDetailController {
         regTable.setRowFactory(table -> {
             TableRow<Registration> row = new TableRow<>();
             ContextMenu menu = new ContextMenu();
+            ContextMenuStyler.apply(menu);
             MenuItem approve = new MenuItem("Duyệt đội");
             MenuItem reject = new MenuItem("Từ chối đơn");
             MenuItem delete = new MenuItem("Xóa đăng ký");

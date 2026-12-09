@@ -3,6 +3,7 @@ package com.esports.manager.controller;
 import com.esports.manager.config.AppContext;
 import com.esports.manager.model.Team;
 import com.esports.manager.util.DialogHelper;
+import com.esports.manager.util.ContextMenuStyler;
 import com.esports.manager.util.I18n;
 import com.esports.manager.util.ToastManager;
 import com.esports.manager.util.ViewNavigator;
@@ -127,7 +128,7 @@ public class TeamController {
         MenuItem miDelete = new MenuItem(I18n.get("team.tooltip.delete"));
 
         ContextMenu rowMenu = new ContextMenu(miRoster, new SeparatorMenuItem(), miEdit, miDelete);
-        rowMenu.getStyleClass().add("context-menu-dark");
+        ContextMenuStyler.apply(rowMenu);
 
         miRoster.setOnAction(e -> {
             Team team = teamTable.getSelectionModel().getSelectedItem();

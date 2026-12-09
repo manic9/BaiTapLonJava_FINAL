@@ -5,6 +5,7 @@ import com.esports.manager.model.PrizeAllocation;
 import com.esports.manager.model.Team;
 import com.esports.manager.model.Tournament;
 import com.esports.manager.util.DialogHelper;
+import com.esports.manager.util.ContextMenuStyler;
 import com.esports.manager.util.I18n;
 import com.esports.manager.util.ToastManager;
 import javafx.beans.property.SimpleObjectProperty;
@@ -143,7 +144,7 @@ public class PrizeController {
         MenuItem miDelete = new MenuItem(I18n.get("prize.delete_tooltip"));
 
         ContextMenu rowMenu = new ContextMenu(miTogglePaid, new SeparatorMenuItem(), miEdit, miDelete);
-        rowMenu.getStyleClass().add("context-menu-dark");
+        ContextMenuStyler.apply(rowMenu);
 
         miTogglePaid.setOnAction(e -> {
             PrizeAllocation p = prizeTable.getSelectionModel().getSelectedItem();

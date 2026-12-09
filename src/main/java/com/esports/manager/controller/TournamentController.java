@@ -5,6 +5,7 @@ import com.esports.manager.model.Tournament;
 import com.esports.manager.model.enums.BracketFormat;
 import com.esports.manager.model.enums.TournamentStatus;
 import com.esports.manager.util.DialogHelper;
+import com.esports.manager.util.ContextMenuStyler;
 import com.esports.manager.util.I18n;
 import com.esports.manager.util.ToastManager;
 import com.esports.manager.util.ViewNavigator;
@@ -196,7 +197,7 @@ public class TournamentController {
         MenuItem miDelete = new MenuItem(I18n.get("tournament.tooltip.delete"));
 
         ContextMenu rowMenu = new ContextMenu(miDetail, miBracket, new SeparatorMenuItem(), miEdit, miDelete);
-        rowMenu.getStyleClass().add("context-menu-dark");
+        ContextMenuStyler.apply(rowMenu);
 
         miDetail.setOnAction(e -> {
             Tournament t = tournamentTable.getSelectionModel().getSelectedItem();
